@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor HTML</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      background:#1e1e1e;
+      color:white;
+    }
+
+    header{
+      padding:15px;
+      background:#111;
+      text-align:center;
+      font-size:22px;
+      font-weight:bold;
+    }
+
+    .container{
+      flex:1;
+      display:flex;
+    }
+
+    textarea{
+      width:50%;
+      padding:15px;
+      border:none;
+      outline:none;
+      resize:none;
+      background:#252526;
+      color:#00ff88;
+      font-size:16px;
+    }
+
+    iframe{
+      width:50%;
+      border:none;
+      background:white;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>Editor HTML en Vivo</header>
+
+  <div class="container">
+    
+    <textarea id="editor">
+<h1>Hola Mundo</h1>
+<p>Escribe HTML aquí...</p>
+    </textarea>
+
+    <iframe id="preview"></iframe>
+
+  </div>
+
+  <script>
+    const editor = document.getElementById("editor");
+    const preview = document.getElementById("preview");
+
+    function actualizarVista(){
+      preview.srcdoc = editor.value;
+    }
+
+    editor.addEventListener("input", actualizarVista);
+
+    actualizarVista();
+  </script>
+
+</body>
+</html>
